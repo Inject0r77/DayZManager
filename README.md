@@ -68,3 +68,5 @@ go build -trimpath -buildvcs=false -ldflags "-s -w -H windowsgui" -o DayZ-Inject
 - Собственная иконка Inject0r: SVG для браузера, ICO и COFF-ресурсы для Windows amd64/arm64. Обычная сборка Go автоматически включает соответствующий ресурс.
 
 В этой preview ещё нет полного визуального конструктора транспорта/оружия/персонажа, RCon, SteamCMD и карты рельефа.
+
+Дополнительно: конструктор стартового комплекта inject0r_spawn.json (новые персонажи; существующие сторонние комплекты сохраняются), массовое масштабирование nominal/min основного types.xml с предпросмотром и проверкой ревизии. Классы вещей задаются вручную; панель не проверяет все CfgSlots/конфиги модов. Документация формата: https://community.bohemia.net/wiki/DayZ:Spawning_Gear_Configuration

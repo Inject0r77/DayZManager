@@ -9,6 +9,7 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <script src="/app.js" defer></script>
   <script src="/visual.js" defer></script>
+  <script src="/gear.js" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -23,6 +24,7 @@
         <a href="#mods"><span aria-hidden="true">▦</span>Моды</a>
         <a href="#world"><span aria-hidden="true">◎</span>Мир и PvE</a>
         <span class="nav-group">РЕДАКТОРЫ</span>
+        <a href="#gear"><span aria-hidden="true">♙</span>Стартовый персонаж</a>
         <a href="#visual"><span aria-hidden="true">◉</span>Редакторы мира</a>
         <a href="#loot"><span aria-hidden="true">□</span>Лут</a>
         <span class="nav-group">СИСТЕМА</span>
@@ -99,12 +101,16 @@
             <div class="table-toolbar">
               <label class="sr-only" for="loot-search">Имя предмета или категория</label>
               <input id="loot-search" type="search" placeholder="Искать по ID или категории, например Nails">
-              <span id="loot-matches" class="muted"></span>
+              <span id="loot-matches" class="muted"></span><button id="bulk-open" class="button" type="button">Массовая настройка</button>
             </div>
             <div class="table-scroll"><table><thead><tr><th>Предмет</th><th>Категория</th><th>Цель</th><th>Мин.</th><th>Жизнь, с</th><th>Пополнение, с</th><th></th></tr></thead><tbody id="loot-rows"></tbody></table></div>
           </div>
         </section>
 
+        <section id="page-gear" class="page" hidden>
+          <div class="page-heading"><div><h1>Стартовый персонаж</h1><p>Создай свой набор экипировки для новых персонажей.</p></div></div>
+          <div id="gear-content"></div>
+        </section>
         <section id="page-visual" class="page" hidden>
           <div class="page-heading"><div><h1>Редакторы мира</h1><p>Погода, геймплей, события, точки и обвесы активной миссии.</p></div></div>
           <div id="visual-tabs" class="editor-tabs"></div>
@@ -141,6 +147,7 @@
     </form>
   </dialog>
 
+  <dialog id="bulk-dialog"><form id="bulk-form" class="form-card"><div class="dialog-head"><h2>Массовая настройка лута</h2><button class="button small close-dialog" type="button">×</button></div><label>Категория (пусто — все)<input name="category" placeholder="weapons, clothes, food…"></label><label>Множитель nominal и min<input name="factor" type="number" min="0.1" max="10" step="0.1" value="2" required></label><p class="field-help">Нулевые значения остаются нулевыми. Остальные поля не меняются.</p><div id="bulk-result" class="notice" hidden></div><div class="form-actions"><button class="button" type="submit">Предпросмотр</button><button class="button primary" id="bulk-apply" type="button" disabled>Применить</button></div></form></dialog>
   <dialog id="loot-dialog">
     <form id="loot-form">
       <div class="dialog-head"><h2 id="loot-title">Предмет</h2><button class="button small close-dialog" type="button" aria-label="Закрыть">×</button></div>

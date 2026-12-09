@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const pages = new Set(["overview", "setup", "server", "mods", "world", "loot", "logs", "backups", "visual", "diagnostics"]);
+const pages = new Set(["overview", "setup", "server", "mods", "world", "loot", "logs", "backups", "visual", "diagnostics", "gear"]);
 let session;
 let state = {};
 let currentPage = "";
@@ -130,6 +130,10 @@ function switchPage() {
     if(!askDiscard()){history.replaceState(null,"","#visual");return;}
     visualDirty=false;
   }
+  if(currentPage==="gear"&&name!=="gear"&&typeof gearDirty!=="undefined"&&gearDirty){
+    if(!confirm("Несохранённый комплект будет потерян. Продолжить?")){history.replaceState(null,"","#gear");return;}
+    gearDirty=false;
+  }
   currentPage = name;
   const marker = ++navigating;
   document.querySelectorAll(".page").forEach((page) => { page.hidden = page.id !== "page-" + name; });
@@ -142,6 +146,7 @@ function switchPage() {
     logs: () => loadLogs(marker),
     backups: () => loadBackups(marker),
     visual: () => loadVisual(marker),
+    gear: () => loadGear(marker),
   };
   if (loads[name]) loads[name]().catch((error) => toast(error.message, true));
   renderServerState();

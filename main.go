@@ -101,6 +101,10 @@ func newPanel(m *manager, host string, quit func()) http.Handler {
 		})
 	}
 
+	get("/api/gear",func(_ *http.Request)(any,error){return m.readGear()})
+	post("/api/gear",func(r *http.Request)(any,error){in,err:=decode[gearInput](r);if err!=nil{return nil,err};return nil,m.saveGear(in)})
+	post("/api/loot/preview",func(r *http.Request)(any,error){in,err:=decode[bulkInput](r);if err!=nil{return nil,err};return m.bulkLoot(in,false)})
+	post("/api/loot/bulk",func(r *http.Request)(any,error){in,err:=decode[bulkInput](r);if err!=nil{return nil,err};return m.bulkLoot(in,true)})
 	get("/api/visual", func(_ *http.Request) (any,error) { return m.visualList() })
 	get("/api/visual/file", func(r *http.Request) (any,error) { return m.visualRead(r.URL.Query().Get("id")) })
 	get("/api/check/config", func(_ *http.Request) (any,error) { return m.checkConfigs() })
