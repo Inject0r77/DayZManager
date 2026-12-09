@@ -101,6 +101,11 @@ func newPanel(m *manager, host string, quit func()) http.Handler {
 		})
 	}
 
+	get("/api/visual", func(_ *http.Request) (any,error) { return m.visualList() })
+	get("/api/visual/file", func(r *http.Request) (any,error) { return m.visualRead(r.URL.Query().Get("id")) })
+	get("/api/check/config", func(_ *http.Request) (any,error) { return m.checkConfigs() })
+	get("/api/check/pbo", func(_ *http.Request) (any,error) { return m.checkPBO() })
+	post("/api/visual", func(r *http.Request) (any,error) { input,err:=decode[visualUpdate](r); if err!=nil{return nil,err};return nil,m.visualSave(input) })
 	get("/api/session", func(_ *http.Request) (any, error) { return map[string]string{"token": token}, nil })
 	get("/api/state", func(_ *http.Request) (any, error) { return m.state(), nil })
 	get("/api/settings", func(_ *http.Request) (any, error) { return m.readSettings() })

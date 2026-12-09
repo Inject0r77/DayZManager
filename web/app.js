@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const pages = new Set(["overview", "setup", "server", "mods", "world", "loot", "logs", "backups"]);
+const pages = new Set(["overview", "setup", "server", "mods", "world", "loot", "logs", "backups", "visual", "diagnostics"]);
 let session;
 let state = {};
 let currentPage = "";
@@ -137,6 +137,7 @@ function switchPage() {
     loot: () => loadLoot(marker),
     logs: () => loadLogs(marker),
     backups: () => loadBackups(marker),
+    visual: () => loadVisual(marker),
   };
   if (loads[name]) loads[name]().catch((error) => toast(error.message, true));
   renderServerState();

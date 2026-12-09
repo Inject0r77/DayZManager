@@ -55,6 +55,7 @@ func (m *manager) configPaths() ([]string, error) {
 		filepath.Join(mission, "db", "types.xml"),
 		filepath.Join(mission, "expansion", "settings", "AIPatrolSettings.json"),
 	}
+	for _, path := range visualPaths(mission) { if !hasFold(paths,path) {paths=append(paths,path)} }
 	if ai := m.locateAI(); ai != "" {
 		paths = append(paths, ai)
 	}

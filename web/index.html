@@ -6,13 +6,15 @@
   <meta name="color-scheme" content="dark">
   <title>DayZ Inject0r Manager</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <script src="/app.js" defer></script>
+  <script src="/visual.js" defer></script>
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar">
       <a class="brand" href="#overview" aria-label="Обзор">
-        <span class="brand-mark" aria-hidden="true">I<span>0</span></span>
+        <img class="brand-icon" src="/icon.svg" alt="">
         <span><strong>Inject0r</strong><small>DayZ Server Manager</small></span>
       </a>
       <nav class="navigation" aria-label="Разделы">
@@ -20,7 +22,11 @@
         <a href="#server"><span aria-hidden="true">⚙</span>Сервер</a>
         <a href="#mods"><span aria-hidden="true">▦</span>Моды</a>
         <a href="#world"><span aria-hidden="true">◎</span>Мир и PvE</a>
+        <span class="nav-group">РЕДАКТОРЫ</span>
+        <a href="#visual"><span aria-hidden="true">◉</span>Редакторы мира</a>
         <a href="#loot"><span aria-hidden="true">□</span>Лут</a>
+        <span class="nav-group">СИСТЕМА</span>
+        <a href="#diagnostics"><span aria-hidden="true">✓</span>Диагностика</a>
         <a href="#logs"><span aria-hidden="true">≋</span>Логи</a>
         <a href="#backups"><span aria-hidden="true">⟲</span>Копии конфигов</a>
       </nav>
@@ -99,6 +105,15 @@
           </div>
         </section>
 
+        <section id="page-visual" class="page" hidden>
+          <div class="page-heading"><div><h1>Редакторы мира</h1><p>Погода, геймплей, события, точки и обвесы активной миссии.</p></div></div>
+          <div id="visual-tabs" class="editor-tabs"></div>
+          <div id="visual-content"></div>
+        </section>
+        <section id="page-diagnostics" class="page" hidden>
+          <div class="page-heading"><div><h1>Диагностика</h1><p>Проверка конфигурации и сравнение PBO с локальным Workshop.</p></div></div>
+          <div class="card form-card"><h2>Проверки перед запуском</h2><p class="field-help">Сравнение SHA-256 читает все PBO включённых модов. Это не проверка фактически загруженных клиентом модов.</p><div class="form-actions"><button class="button primary" id="check-config">Конфиги</button><button class="button" id="check-pbo">PBO / SHA-256</button></div><div id="check-results" class="diagnostic-list"></div></div>
+        </section>
         <section id="page-logs" class="page" hidden>
           <div class="page-heading"><div><h1>Логи</h1><p>События панели и последние сообщения DayZ Server.</p></div><button id="refresh-logs" class="button" type="button">Обновить</button></div>
           <div class="card events-card"><div class="card-heading"><h2>События панели</h2></div><ol id="log-events" class="event-list"></ol></div>
