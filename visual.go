@@ -4,7 +4,6 @@ import (
  "bytes"
  "crypto/sha256"
  "encoding/hex"
- "encoding/json"
  "encoding/xml"
  "errors"
  "fmt"
@@ -186,5 +185,3 @@ func (m *manager) checkPBO() ([]checkIssue,error) {
  }
  return out,nil
 }
-// Keep json imported for the schema round-trip test and future structured fields.
-var _ = json.Valid

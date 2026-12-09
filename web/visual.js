@@ -10,7 +10,7 @@ async function loadVisual(marker){
  }));
  const selected=list.find(s=>s.id===visualID&&s.available)||list.find(s=>s.available);
  if(!selected){$("visual-content").replaceChildren(el("p","notice","Файлы миссии не найдены."));return;}
- visualID=selected.id;const seq=++visualSeq;
+ visualID=selected.id;for(const b of $("visual-tabs").children)b.classList.toggle("selected",b.textContent===selected.title);const seq=++visualSeq;
  const doc=await api("visual/file?id="+encodeURIComponent(visualID));
  if(marker!==navigating||seq!==visualSeq)return;
  visualDoc=doc;visualDirty=false;renderVisual(doc);
@@ -21,7 +21,8 @@ function renderVisual(doc){
  const tools=el("div","form-actions"),raw=el("textarea","raw-editor"),content=el("div","visual-fields");
  raw.value=doc.text;raw.hidden=true;
  const mode=control("Исходный файл","",()=>{if(raw.hidden){raw.hidden=false;content.hidden=true;mode.textContent="Визуальный режим";}else{try{draw();raw.hidden=true;content.hidden=false;mode.textContent="Исходный файл";}catch(e){toast(e.message,true);}}});
- const save=idleButton("Сохранить",()=>{if(!visualDirty)return toast("Нет изменений.");perform("visual",{id:doc.id,revision:doc.revision,text:raw.value},"Файл сохранён",()=>loadVisual(navigating));},"primary");
+ const save=idleButton("Сохранить",()=>{if(!visualDirty)return toast("Нет изменений.");perform("visual",{id:doc.id,revision:doc.revision,text:raw.value},"Файл сохранён",()=>{visualDirty=false;return loadVisual(navigating);});});
+ save.classList.add("primary");
  tools.append(mode,save);card.append(tools,content,raw,el("p","field-help","Редактируются существующие записи. Сохранение создаёт резервную копию. Визуальный режим может изменить форматирование файла."));
  raw.addEventListener("input",()=>{visualDirty=true;});
  function change(text){raw.value=text;visualDirty=true;}
@@ -88,7 +89,7 @@ function renderWeather(xml,host,update){
  function redraw(){const n=k=>Number(fields[k]?.getAttribute("actual")||0);sky.classList.toggle("cloudy",n("overcast")>=0.5);sky.classList.toggle("foggy",n("fog")>=0.3);sky.classList.toggle("rainy",n("rain")>0.1);}
  const presets=el("div","editor-tabs");
  for(const [label,o,f,r] of [["Ясно",0.1,0,0],["Облачно",0.75,0.05,0],["Туман",0.6,0.8,0],["Дождь",0.95,0.1,0.65]]){
-  const b=control(label,"editor-tab",()=>{for(const [k,v] of Object.entries({overcast:o,fog:f,rain:r}))if(fields[k])fields[k].setAttribute("actual",String(v));update();redraw();details.replaceChildren();renderXML(xml,details,()=>{update();redraw();},"weather");});b.disabled=Object.keys(fields).length!==3;presets.append(b);
+  const b=control(label,"editor-tab",()=>{xml.documentElement.setAttribute("enable","1");for(const [k,v] of Object.entries({overcast:o,fog:f,rain:r}))if(fields[k])fields[k].setAttribute("actual",String(v));update();redraw();details.replaceChildren();renderXML(xml,details,()=>{update();redraw();},"weather");});b.disabled=Object.keys(fields).length!==3;presets.append(b);
  }
  host.append(presets);
  const details=el("div");host.append(details);renderXML(xml,details,()=>{update();redraw();},"weather");redraw();

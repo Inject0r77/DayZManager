@@ -126,6 +126,10 @@ function switchPage() {
   let name = location.hash.slice(1) || "overview";
   if (!pages.has(name)) name = "overview";
   if (!state.configured) name = "setup";
+  if(currentPage==="visual"&&name!=="visual"&&typeof visualDirty!=="undefined"&&visualDirty){
+    if(!askDiscard()){history.replaceState(null,"","#visual");return;}
+    visualDirty=false;
+  }
   currentPage = name;
   const marker = ++navigating;
   document.querySelectorAll(".page").forEach((page) => { page.hidden = page.id !== "page-" + name; });
