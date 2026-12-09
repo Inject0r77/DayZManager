@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>DayZ Inject0r Manager</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Обзор">
+        <span class="brand-mark" aria-hidden="true">I<span>0</span></span>
+        <span><strong>Inject0r</strong><small>DayZ Server Manager</small></span>
+      </a>
+      <nav class="navigation" aria-label="Разделы">
+        <a href="#overview"><span aria-hidden="true">◈</span>Обзор</a>
+        <a href="#server"><span aria-hidden="true">⚙</span>Сервер</a>
+        <a href="#mods"><span aria-hidden="true">▦</span>Моды</a>
+        <a href="#world"><span aria-hidden="true">◎</span>Мир и PvE</a>
+        <a href="#loot"><span aria-hidden="true">□</span>Лут</a>
+        <a href="#logs"><span aria-hidden="true">≋</span>Логи</a>
+        <a href="#backups"><span aria-hidden="true">⟲</span>Копии конфигов</a>
+      </nav>
+      <div class="sidebar-end">
+        <a href="#setup"><span aria-hidden="true">↗</span>Папки сервера</a>
+        <button id="quit-button" class="link-button" type="button">Закрыть панель</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span class="context"><span class="context-dot"></span>Локальный сервер</span>
+        <span id="header-status" class="status neutral"><i></i><span>Подключение…</span></span>
+      </header>
+      <main id="main">
+        <section id="page-overview" class="page" hidden>
+          <div class="page-heading"><div><h1>Обзор</h1><p>Запуск, подключение и состояние сервера.</p></div></div>
+          <div class="console-banner">
+            <div class="host-block">
+              <span id="host-mission" class="mission">DayZ</span>
+              <h2 id="host-name">Сервер DayZ</h2>
+              <div class="connection"><code id="endpoint">127.0.0.1:2302</code><button id="copy-address" class="button small ghost" type="button">Копировать IP</button></div>
+            </div>
+            <div class="server-actions" aria-label="Управление сервером">
+              <button id="start-button" class="button primary" type="button"><span aria-hidden="true">▶</span> Запустить</button>
+              <button id="restart-button" class="button" type="button"><span aria-hidden="true">↻</span> Перезапустить</button>
+              <button id="stop-button" class="button stop" type="button"><span aria-hidden="true">■</span> Остановить</button>
+            </div>
+          </div>
+          <p id="port-notice" class="notice warning" hidden>Порт занят. Закрой другое окно DayZ Server, затем повтори запуск.</p>
+          <div class="stats">
+            <div class="card stat"><span>Слоты</span><strong id="slots">—</strong><small>Лимит игроков</small></div>
+            <div class="card stat"><span>Моды</span><strong id="mods-count">—</strong><small>В списке запуска</small></div>
+            <div class="card stat"><span>Время работы</span><strong id="uptime">—</strong><small id="server-pid">Для запуска из панели</small></div>
+          </div>
+          <div class="card events-card">
+            <div class="card-heading"><h2>Последние события</h2><a href="#logs">Все логи <span aria-hidden="true">↗</span></a></div>
+            <ol id="recent-events" class="event-list"></ol>
+          </div>
+        </section>
+
+        <section id="page-setup" class="page" hidden>
+          <div class="page-heading"><div><h1>Папки сервера</h1><p>Подключи установленный DayZ Server и скачанные через Steam моды.</p></div></div>
+          <form id="setup-form" class="card form-card">
+            <label>Папка DayZServer<input id="setup-root" name="root" type="text" spellcheck="false" placeholder="E:\SteamLibrary\steamapps\common\DayZServer" required></label>
+            <p class="field-help">Укажи папку, где лежат <code>DayZServer_x64.exe</code> и <code>serverDZ.cfg</code>.</p>
+            <label>Папка Workshop <span class="optional">необязательно</span><input id="setup-workshop" name="workshop" type="text" spellcheck="false" placeholder="Автоматический поиск в библиотеках Steam"></label>
+            <p class="field-help">Если Steam находится в другом месте, укажи папку <code>steamapps\workshop\content\221100</code>.</p>
+            <div class="form-actions"><button class="button primary" type="submit">Подключить</button></div>
+          </form>
+        </section>
+
+        <section id="page-server" class="page" hidden>
+          <div class="page-heading"><div><h1>Настройки сервера</h1><p>Название, слоты, подключение и время суток.</p></div></div>
+          <div id="server-form-content"></div>
+        </section>
+
+        <section id="page-mods" class="page" hidden>
+          <div class="page-heading"><div><h1>Моды</h1><p>Список запуска и установка из Workshop.</p></div><button id="refresh-mods" class="button" type="button">Обновить список</button></div>
+          <div id="mods-content"></div>
+        </section>
+
+        <section id="page-world" class="page" hidden>
+          <div class="page-heading"><div><h1>Мир и PvE</h1><p>Таймеры, заражённые, карта и поведение ботов.</p></div></div>
+          <div id="world-form-content"></div>
+        </section>
+
+        <section id="page-loot" class="page" hidden>
+          <div class="page-heading"><div><h1>Лут</h1><p>Поиск и редактирование записей в <code>types.xml</code>.</p></div></div>
+          <div class="card table-card">
+            <div class="table-toolbar">
+              <label class="sr-only" for="loot-search">Имя предмета или категория</label>
+              <input id="loot-search" type="search" placeholder="Искать по ID или категории, например Nails">
+              <span id="loot-matches" class="muted"></span>
+            </div>
+            <div class="table-scroll"><table><thead><tr><th>Предмет</th><th>Категория</th><th>Цель</th><th>Мин.</th><th>Жизнь, с</th><th>Пополнение, с</th><th></th></tr></thead><tbody id="loot-rows"></tbody></table></div>
+          </div>
+        </section>
+
+        <section id="page-logs" class="page" hidden>
+          <div class="page-heading"><div><h1>Логи</h1><p>События панели и последние сообщения DayZ Server.</p></div><button id="refresh-logs" class="button" type="button">Обновить</button></div>
+          <div class="card events-card"><div class="card-heading"><h2>События панели</h2></div><ol id="log-events" class="event-list"></ol></div>
+          <div class="card log-card"><div class="card-heading"><h2>Журнал сервера</h2><code id="log-path" class="muted"></code></div><pre id="log-tail"></pre></div>
+        </section>
+
+        <section id="page-backups" class="page" hidden>
+          <div class="page-heading"><div><h1>Копии конфигов</h1><p>Панель сохраняет предыдущие настройки перед записью.</p></div><button id="create-backup" class="button primary" type="button">Создать копию</button></div>
+          <div id="backups-content"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="patrol-dialog">
+    <form id="patrol-form">
+      <div class="dialog-head"><h2 id="patrol-title">Патруль</h2><button class="button small close-dialog" type="button" aria-label="Закрыть">×</button></div>
+      <div class="field-grid">
+        <label>Размер группы<input name="count" type="number" min="-100" max="100" required></label>
+        <label>Вероятность, %<input name="chance" type="number" min="0" max="100" step="0.01" required></label>
+      </div>
+      <p class="field-help">Размер −4 означает случайную группу от 1 до 4 ботов. Вероятность 0% отключает появление этого патруля.</p>
+      <div class="form-actions"><button class="button primary" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="loot-dialog">
+    <form id="loot-form">
+      <div class="dialog-head"><h2 id="loot-title">Предмет</h2><button class="button small close-dialog" type="button" aria-label="Закрыть">×</button></div>
+      <div class="field-grid">
+        <label>Целевое количество<input name="nominal" type="number" min="0" required></label>
+        <label>Минимальный порог<input name="minimum" type="number" min="0" required></label>
+        <label>Время жизни, с<input name="lifetime" type="number" min="0" required></label>
+        <label>Пополнение, с<input name="restock" type="number" min="0" required></label>
+      </div>
+      <p class="field-help">Новые значения применяются после перезапуска, по мере обновления лута.</p>
+      <div class="form-actions"><button class="button primary" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
