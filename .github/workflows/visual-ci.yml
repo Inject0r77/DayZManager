@@ -1,0 +1,40 @@
+name: Visual manager CI
+on:
+  push:
+    branches: [v2-visual-overhaul]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: go test ./...
+      - run: go vet ./...
+      - run: node --check web/app.js
+      - run: node --check web/visual.js
+      - run: powershell -NoProfile -File scripts/build-windows.ps1
+      - run: powershell -NoProfile -File scripts/build-windows.ps1 -Arch arm64
+      - name: Check executable resources
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          foreach ($file in Get-ChildItem dist/*.exe) {
+            $icon = [System.Drawing.Icon]::ExtractAssociatedIcon($file.FullName)
+            if ($null -eq $icon) { throw "Icon missing: $file" }
+            $icon.Dispose()
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DayZ-Inject0r-Manager-preview
+          path: dist/*.exe
