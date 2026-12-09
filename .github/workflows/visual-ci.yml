@@ -23,16 +23,20 @@ jobs:
       - run: go vet ./...
       - run: node --check web/app.js
       - run: node --check web/visual.js
+      - run: node --check web/gear.js
       - run: powershell -NoProfile -File scripts/build-windows.ps1
       - run: powershell -NoProfile -File scripts/build-windows.ps1 -Arch arm64
       - name: Check executable resources
         shell: pwsh
         run: |
-          Add-Type -AssemblyName System.Drawing
           foreach ($file in Get-ChildItem dist/*.exe) {
-            $icon = [System.Drawing.Icon]::ExtractAssociatedIcon($file.FullName)
-            if ($null -eq $icon) { throw "Icon missing: $file" }
-            $icon.Dispose()
+            $bytes = [IO.File]::ReadAllBytes($file.FullName)
+            $pe = [BitConverter]::ToInt32($bytes, 60)
+            $opt = $pe + 24
+            if ([BitConverter]::ToUInt16($bytes, $opt) -ne 0x20b) { throw "Expected PE32+: $file" }
+            $rva = [BitConverter]::ToUInt32($bytes, $opt + 128)
+            $size = [BitConverter]::ToUInt32($bytes, $opt + 132)
+            if ($rva -eq 0 -or $size -eq 0) { throw "Resource directory missing: $file" }
           }
       - uses: actions/upload-artifact@v4
         with:

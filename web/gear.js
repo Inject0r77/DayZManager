@@ -30,7 +30,7 @@ async function loadGear(marker){
    editValue(row,"Класс предмета",item.itemType||"",val=>{item.itemType=val;gearDirty=true;drawSlots();});
    editValue(row,"Вес",Number(item.spawnWeight||1),val=>{item.spawnWeight=val;gearDirty=true;});
    editValue(row,"Быстрый слот",Number(item.quickBarSlot??-1),val=>{item.quickBarSlot=val;gearDirty=true;});
-   const more=el("details","visual-group");more.append(el("summary","","Дополнительные атрибуты"));if(!item.attributes)item.attributes={healthMin:1,healthMax:1,quantityMin:1,quantityMax:1};renderJSON(item.attributes,more,()=>gearDirty=true);row.append(more);
+   const more=el("details","visual-group");more.append(el("summary","","Дополнительные атрибуты"));const attrs=item.attributes||{healthMin:1,healthMax:1,quantityMin:1,quantityMax:1};renderJSON(attrs,more,()=>{item.attributes=attrs;gearDirty=true;});row.append(more);
    row.append(control("Удалить вариант","small",()=>{s.discreteItemSets=s.discreteItemSets.filter(x=>x!==item);if(!s.discreteItemSets.length)data.attachmentSlotItemSets=data.attachmentSlotItemSets.filter(x=>x!==s);gearDirty=true;drawSlots();drawDetail();}));detail.append(row);
   }
   detail.append(control("Добавить вариант","",()=>{let s=match(active);if(!s){s={slotName:active,discreteItemSets:[]};data.attachmentSlotItemSets.push(s);}s.discreteItemSets.push({itemType:"",spawnWeight:1,quickBarSlot:-1,attributes:{healthMin:1,healthMax:1,quantityMin:1,quantityMax:1}});gearDirty=true;drawSlots();drawDetail();}));
