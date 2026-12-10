@@ -1,0 +1,63 @@
+name: Publish DayZ Manager 2.0 Preview 1
+
+on:
+  push:
+    branches: [v2-visual-overhaul]
+    paths: [.github/workflows/publish-preview-2.0.yml]
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: release-v2.0.0-preview.1
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PREVIEW_COMMIT: 3b873c38d3f2d4b79fb0a92a082b191699b5f0e6ab4f2a41f6aff2b702533223
+      BUILD_RUN: '48604202441'
+      RELEASE_TAG: v2.0.0-preview.1
+    steps:
+      - name: Verify and publish the Windows binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name DayZ-Inject0r-Manager-preview --dir release
+          cd release
+
+          mv DayZ-Inject0r-Manager-windows-amd64.exe DayZ-Inject0r-Manager-2.0-preview-x64.exe
+          mv DayZ-Inject0r-Manager-windows-arm64.exe DayZ-Inject0r-Manager-2.0-preview-arm64.exe
+
+          cat > SHA256SUMS.txt <<'EOF'
+          f660b17babcd1efc2ed09f27bbd893c1e7f8c56a11ec4aa4dddb399c843a9cd1  DayZ-Inject0r-Manager-2.0-preview-x64.exe
+          942ed46065f95507a46bb61f6f22eed8653edd68304b81244a18e93a33b1ad4f  DayZ-Inject0r-Manager-2.0-preview-arm64.exe
+          EOF
+          sha256sum --check SHA256SUMS.txt
+
+          cat > release-notes.md <<'EOF'
+          Предварительная сборка DayZ Inject0r Manager 2.0 для Windows.
+
+          - Визуальные редакторы настроек сервера, погоды и точек появления.
+          - Настройка снаряжения нового персонажа, массовое редактирование лута и диагностика PBO модов.
+          - Иконка приложения для Windows.
+
+          ### Как запустить
+
+          Скачайте x64 для компьютера с процессором Intel или AMD. Для Windows на ARM выберите ARM64. Запустите EXE и откройте локальную панель.
+
+          В `SHA256SUMS.txt` указаны контрольные суммы файлов. [Сборка и проверки](https://github.com/Inject0r77/DayZManager/actions/runs/48604202441).
+          EOF
+
+          gh release create "$RELEASE_TAG" \
+            DayZ-Inject0r-Manager-2.0-preview-x64.exe \
+            DayZ-Inject0r-Manager-2.0-preview-arm64.exe \
+            SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$PREVIEW_COMMIT" \
+            --title "DayZ Inject0r Manager 2.0 Preview 1" \
+            --notes-file release-notes.md --prerelease --latest=false
