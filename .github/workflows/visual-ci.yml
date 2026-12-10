@@ -11,15 +11,16 @@ jobs:
   verify:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # SHA-256 repository support was added in checkout v6.0.3.
+      - uses: actions/checkout@v6.0.3
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: '1.23.x'
           cache: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: go test ./...
@@ -41,7 +42,8 @@ jobs:
             $size = [BitConverter]::ToUInt32($bytes, $opt + 132)
             if ($rva -eq 0 -or $size -eq 0) { throw "Resource directory missing: $file" }
           }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: DayZ-Inject0r-Manager-preview
           path: dist/*.exe
+          if-no-files-found: error
