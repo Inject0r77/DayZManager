@@ -350,6 +350,7 @@ function renderPositions(xml,host,update,terrain,kind){
  map.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.25:.8,...relativePosition(e));},{passive:false});
  map.addEventListener("pointerdown",e=>{
   if(e.button!==0)return;
+  e.preventDefault();
   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,view:{...view},point:e.target.dataset.point,dragged:false};
   map.setPointerCapture(e.pointerId);
  });

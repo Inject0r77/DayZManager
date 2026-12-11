@@ -203,7 +203,7 @@ dialog form { display: grid; gap: 14px }
 .map-column,.map-control{display:grid;gap:8px;min-width:0}
 .map-column h3{margin:0}
 .map-surface{position:relative;min-width:0}
-.coordinate-map{display:block;width:100%;aspect-ratio:1;touch-action:none;cursor:grab}
+.coordinate-map{display:block;width:100%;aspect-ratio:1;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .coordinate-map:active{cursor:grabbing}.coordinate-map.placing-point{cursor:crosshair}
 .placing-point circle{cursor:crosshair}
 .map-grid{stroke:#dbe6dd;stroke-opacity:.19;fill:none;pointer-events:none}
