@@ -1,0 +1,49 @@
+name: Visual manager CI
+on:
+  push:
+    branches: [v2-visual-overhaul]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      # SHA-256 repository support was added in checkout v6.0.3.
+      - uses: actions/checkout@v6.0.3
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: go test ./...
+      - run: go vet ./...
+      - run: node --check web/app.js
+      - run: node --check web/visual.js
+      - run: node --check web/gear.js
+      - run: powershell -NoProfile -File scripts/build-windows.ps1
+      - run: powershell -NoProfile -File scripts/build-windows.ps1 -Arch arm64
+      - name: Check executable resources
+        shell: pwsh
+        run: |
+          foreach ($file in Get-ChildItem dist/*.exe) {
+            $bytes = [IO.File]::ReadAllBytes($file.FullName)
+            $pe = [BitConverter]::ToInt32($bytes, 60)
+            $opt = $pe + 24
+            if ([BitConverter]::ToUInt16($bytes, $opt) -ne 0x20b) { throw "Expected PE32+: $file" }
+            $rva = [BitConverter]::ToUInt32($bytes, $opt + 128)
+            $size = [BitConverter]::ToUInt32($bytes, $opt + 132)
+            if ($rva -eq 0 -or $size -eq 0) { throw "Resource directory missing: $file" }
+          }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: DayZ-Inject0r-Manager-preview
+          path: dist/*.exe
+          if-no-files-found: error

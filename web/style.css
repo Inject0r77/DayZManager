@@ -159,3 +159,72 @@ dialog form { display: grid; gap: 14px }
   .console-banner { padding: 15px }
   .mission { letter-spacing: 0 }
 }
+
+/* Visual workbench */
+.brand-icon{width:44px;height:44px;flex-shrink:0}
+.sidebar{gap:20px;overflow-y:auto}
+.nav-group{font-size:10px;letter-spacing:.11em;color:var(--subtle);padding:12px 10px 3px}
+.editor-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.editor-tab.selected{border-color:var(--accent);background:var(--accent-dim);color:var(--accent)}
+.visual-fields{display:grid;gap:12px;margin:12px 0}
+.editor-split{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:14px;align-items:start}
+.visual-records{display:grid;gap:4px;max-height:520px;overflow:auto;padding-right:4px}
+.record-button{text-align:left;overflow-wrap:anywhere;background:var(--panel-deep)}
+.visual-record-editor{display:grid;gap:8px;min-width:0}
+.visual-group{border:1px solid var(--border);border-radius:8px;padding:10px;margin:4px 0;background:var(--panel-deep)}
+.visual-group summary{cursor:pointer;color:var(--accent);margin-bottom:5px}
+.visual-value{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.3fr);gap:12px;align-items:center;margin:5px 0}
+.visual-value input{min-width:0;width:100%}.visual-value input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+.raw-editor{width:100%;min-height:450px;background:var(--panel-deep);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:8px;font:13px/1.5 monospace;resize:vertical}
+.weather-preview{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.weather-sky{height:180px;position:relative;background:linear-gradient(#29496d,#a3c4c9);overflow:hidden}
+.weather-sun{position:absolute;background:#fff2b0;border-radius:50%;width:44px;height:44px;top:24px;right:16%;box-shadow:0 0 28px #ffe2a2}
+.weather-land{position:absolute;bottom:-45px;width:120%;height:100px;border-radius:50%;background:#405b42;left:-10%}
+.weather-cloud{position:absolute;width:135px;height:38px;top:40px;left:20%;background:#d7e1e3;border-radius:50px;box-shadow:22px -15px 0 #d7e1e3,60px 4px 0 #d7e1e3;opacity:.5}
+.weather-sky.cloudy{background:linear-gradient(#3f4656,#9faab5)}.cloudy .weather-cloud{opacity:1}.cloudy .weather-sun{opacity:.15}
+.weather-sky.foggy:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#c4d2d3bb)}
+.rainy .weather-rain{position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 25px,#b6d6f459 26px 28px,transparent 29px 42px)}
+.coordinate-map{width:100%;border:1px solid var(--border);border-radius:9px;background:repeating-linear-gradient(0deg,transparent 0 9.8%,#40514455 10%),repeating-linear-gradient(90deg,#17211e 0 9.8%,#40514455 10%)}
+.map-point{fill:#9acb74;cursor:pointer}.selected-point{fill:#e2ffac;stroke:#fff;cursor:pointer}
+.diagnostic-list{display:grid;gap:8px}.diagnostic-row{border:1px solid var(--border);border-left:3px solid var(--subtle);border-radius:8px;padding:11px;display:grid;gap:4px;overflow-wrap:anywhere}.diagnostic-row.ok{border-left-color:var(--accent)}.diagnostic-row.error{border-left-color:#e87979}.diagnostic-row.warning{border-left-color:#e3b46b}
+@media(max-width:850px){.editor-split{grid-template-columns:1fr}.visual-records{max-height:220px}}
+
+.gear-layout{display:grid;grid-template-columns:1fr minmax(100px,180px) 1fr;gap:14px;align-items:center;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--panel-deep)}
+.gear-figure{display:block;width:100%;max-height:340px}
+.gear-slot-list{display:grid;gap:8px;min-width:0}
+.gear-slot{text-align:left;overflow-wrap:anywhere;white-space:normal;min-height:44px}
+.gear-slot.filled{background:var(--accent-dim)}.gear-slot.selected{border-color:var(--accent);color:var(--accent)}
+.gear-detail{display:grid;gap:10px}.gear-item{display:grid;gap:5px;border-bottom:1px solid var(--border);padding-bottom:10px}
+@media(max-width:700px){.gear-layout{grid-template-columns:1fr 1fr}.gear-figure{display:none}}
+
+.visual-value-title{display:grid;gap:3px;overflow-wrap:anywhere}
+.visual-value-title .field-help{margin:0;font-weight:400}
+.map-editor{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px;align-items:start}
+.map-column,.map-control{display:grid;gap:8px;min-width:0}
+.map-column h3{margin:0}
+.map-surface{position:relative;min-width:0}
+.coordinate-map{display:block;width:100%;aspect-ratio:1;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.coordinate-map:active{cursor:grabbing}.coordinate-map.placing-point{cursor:crosshair}
+.placing-point circle{cursor:crosshair}
+.map-grid{stroke:#dbe6dd;stroke-opacity:.19;fill:none;pointer-events:none}
+.map-grid path,.map-markers circle,.map-labels text{vector-effect:non-scaling-stroke}
+.map-point{fill:#b5ed83;stroke:#14230c;stroke-width:1}
+.selected-point{fill:#f4cd70;stroke:#fff;stroke-width:1.5}
+.map-labels{pointer-events:none}
+.map-labels text{fill:#fff6df;stroke:#171914;stroke-width:2.6;paint-order:stroke;text-anchor:middle;font-weight:650}
+.map-controls{position:absolute;top:10px;left:10px;display:flex;flex-wrap:wrap;gap:4px}
+.map-controls button{padding:5px 9px;background:var(--panel-deep)}
+.map-north{position:absolute;right:10px;top:10px;padding:5px 7px;border-radius:6px;background:var(--panel-deep);font-size:12px;pointer-events:none}
+.map-credit{font-size:12px;width:fit-content}
+.map-control select,.gear-add select{width:100%;min-width:0;color:var(--text);background:var(--panel-deep);border:1px solid var(--border);border-radius:8px;padding:9px}
+.map-editor .selected{border-color:var(--accent);color:var(--accent)}
+@media(max-width:850px){.map-editor{grid-template-columns:1fr}}
+
+.gear-preset{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--panel-deep)}
+.gear-preset h3,.gear-supplies h3,.gear-inventory h4{margin:0}
+.gear-preset p{margin:5px 0 0}.gear-preset button{border-color:var(--accent);color:var(--accent)}
+.gear-supplies,.gear-inventory{display:grid;gap:8px}
+.gear-inventory{padding:10px;border:1px solid var(--border);border-radius:9px}
+.gear-inventory-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.gear-inventory-row small{display:block;margin:4px 0 0}
+.gear-add{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;margin:6px 0}

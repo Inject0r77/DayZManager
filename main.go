@@ -101,6 +101,15 @@ func newPanel(m *manager, host string, quit func()) http.Handler {
 		})
 	}
 
+	get("/api/gear",func(_ *http.Request)(any,error){return m.readGear()})
+	post("/api/gear",func(r *http.Request)(any,error){in,err:=decode[gearInput](r);if err!=nil{return nil,err};return nil,m.saveGear(in)})
+	post("/api/loot/preview",func(r *http.Request)(any,error){in,err:=decode[bulkInput](r);if err!=nil{return nil,err};return m.bulkLoot(in,false)})
+	post("/api/loot/bulk",func(r *http.Request)(any,error){in,err:=decode[bulkInput](r);if err!=nil{return nil,err};return m.bulkLoot(in,true)})
+	get("/api/visual", func(_ *http.Request) (any,error) { return m.visualList() })
+	get("/api/visual/file", func(r *http.Request) (any,error) { return m.visualRead(r.URL.Query().Get("id")) })
+	get("/api/check/config", func(_ *http.Request) (any,error) { return m.checkConfigs() })
+	get("/api/check/pbo", func(_ *http.Request) (any,error) { return m.checkPBO() })
+	post("/api/visual", func(r *http.Request) (any,error) { input,err:=decode[visualUpdate](r); if err!=nil{return nil,err};return nil,m.visualSave(input) })
 	get("/api/session", func(_ *http.Request) (any, error) { return map[string]string{"token": token}, nil })
 	get("/api/state", func(_ *http.Request) (any, error) { return m.state(), nil })
 	get("/api/settings", func(_ *http.Request) (any, error) { return m.readSettings() })
