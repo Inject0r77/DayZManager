@@ -34,6 +34,7 @@ type visualDocument struct {
  visualFile
  Text string `json:"text"`
  Revision string `json:"revision"`
+ Terrain string `json:"terrain,omitempty"`
 }
 type visualUpdate struct {
  ID string `json:"id"`
@@ -64,7 +65,11 @@ func (m *manager) visualRead(id string) (visualDocument,error) {
  mission,err:=m.activeMission();if err!=nil{return visualDocument{},err}
  p:=visualPath(mission,s)
  data,err:=os.ReadFile(p);if err!=nil{return visualDocument{},err}
- return visualDocument{visualFile{id,s.title,s.file,true},string(trimBOM(data)),digest(data)},nil
+ terrain := ""
+ if _, world, ok := strings.Cut(filepath.Base(mission), "."); ok {
+  terrain = strings.ToLower(world)
+ }
+ return visualDocument{visualFile{id,s.title,s.file,true},string(trimBOM(data)),digest(data),terrain},nil
 }
 func validateVisual(s visualSpec,data []byte) error {
  data=trimBOM(data)
