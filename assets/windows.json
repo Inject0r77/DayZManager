@@ -8,8 +8,8 @@
     "#1": {
       "0000": {
         "fixed": {
-          "file_version": "2.0.0.5",
-          "product_version": "2.0.0.5",
+          "file_version": "2.0.0.6",
+          "product_version": "2.0.0.6",
           "flags": "Prerelease",
           "type": "App"
         },
@@ -17,10 +17,10 @@
           "0000": {
             "CompanyName": "Chimera Solutions",
             "FileDescription": "Chimera DayZ Manager",
-            "FileVersion": "2.0.0.5",
+            "FileVersion": "2.0.0.6",
             "InternalName": "Chimera-DayZ-Manager",
             "ProductName": "Chimera DayZ Manager",
-            "ProductVersion": "2.0.0-preview.5"
+            "ProductVersion": "2.0.0-preview.6"
           }
         }
       }
