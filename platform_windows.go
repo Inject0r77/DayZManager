@@ -80,7 +80,7 @@ func showError(message string) {
 	if err != nil {
 		return
 	}
-	title, _ := syscall.UTF16PtrFromString("DayZ Inject0r Manager")
+	title, _ := syscall.UTF16PtrFromString("Chimera DayZ Manager")
 	_, _, _ = syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(ptr)), uintptr(unsafe.Pointer(title)), 0x10)
 }
 

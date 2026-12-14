@@ -12,7 +12,7 @@ try {
     $env:GOOS = 'windows'
     $env:GOARCH = $Arch
     $env:CGO_ENABLED = '0'
-    $output = "dist/DayZ-Inject0r-Manager-windows-$Arch.exe"
+    $output = "dist/Chimera-DayZ-Manager-windows-$Arch.exe"
     New-Item -ItemType Directory -Force -Path 'dist' | Out-Null
     go build -trimpath -buildvcs=false -ldflags "-s -w -H windowsgui" -o $output .
     if ($LASTEXITCODE -ne 0) { throw 'Go build failed.' }
