@@ -1,0 +1,50 @@
+name: Publish Chimera DayZ Manager 2.0 Preview 5
+
+on:
+  push:
+    branches: [v2-visual-overhaul]
+    paths: [.github/workflows/publish-preview-2.0.yml]
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PREVIEW_COMMIT: e742a459baca0563160c7854b172ba68a69cad3a7e94526d984e2f9131ed4e3e
+      BUILD_RUN: '49303919612'
+      RELEASE_TAG: v2.0.0-preview.5
+    steps:
+      - name: Publish binaries from the verified Windows build
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test "$(gh run view "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)" = "$PREVIEW_COMMIT"
+          gh run watch "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --exit-status --interval 5
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name DayZ-Inject0r-Manager-preview --dir release
+          cd release
+
+          mv Chimera-DayZ-Manager-windows-amd64.exe Chimera-DayZ-Manager-2.0-preview.5-x64.exe
+          mv Chimera-DayZ-Manager-windows-arm64.exe Chimera-DayZ-Manager-2.0-preview.5-arm64.exe
+          sha256sum ./*.exe | sed 's@  \./@  @' > SHA256SUMS.txt
+
+          cat > release-notes.md <<'EOF'
+          Внизу панели появилась подпись **Powered by Chimera Solutions & inject0r77** и строка **© 2026. Все права защищены.**
+
+          Для Windows на Intel или AMD скачайте файл x64. В `SHA256SUMS.txt` указаны контрольные суммы. [Сборка и проверки](https://github.com/Inject0r77/DayZManager/actions/runs/49303919612).
+          EOF
+
+          gh release create "$RELEASE_TAG" \
+            Chimera-DayZ-Manager-2.0-preview.5-x64.exe \
+            Chimera-DayZ-Manager-2.0-preview.5-arm64.exe \
+            SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$PREVIEW_COMMIT" \
+            --title "Chimera DayZ Manager 2.0 Preview 5" \
+            --notes-file release-notes.md --latest
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$RELEASE_TAG"
