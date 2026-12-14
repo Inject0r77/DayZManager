@@ -23,6 +23,12 @@ import (
 //go:embed web/*
 var assets embed.FS
 
+//go:embed LICENSE
+var copyrightNotice string
+
+//go:embed THIRD_PARTY_NOTICES.md
+var thirdPartyNotices string
+
 func main() {
 	noBrowser := flag.Bool("no-browser", false, "start without opening a browser")
 	port := flag.Int("port", 8788, "loopback port (0 selects a free port)")
@@ -182,6 +188,10 @@ func newPanel(m *manager, host string, quit func()) http.Handler {
 			time.AfterFunc(250*time.Millisecond, quit)
 		}
 		return nil, nil
+	})
+	mux.HandleFunc("GET /legal", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		_, _ = fmt.Fprint(w, copyrightNotice, "\n", thirdPartyNotices)
 	})
 	mux.Handle("/", http.FileServer(http.FS(web)))
 

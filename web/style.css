@@ -53,6 +53,7 @@ main { flex: 1; width: min(100%, 1400px); margin: 0 auto; padding: 35px clamp(20
 .app-footer { width: min(100%, 1400px); margin: 0 auto; padding: 0 clamp(20px,4vw,48px); color: var(--muted); font-size: 12px }
 .app-footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 20px; padding: 13px 0 16px; border-top: 1px solid var(--border) }
 .app-footer strong { color: var(--text); font-weight: 600 }
+.app-footer a:hover, .app-footer a:focus-visible { text-decoration: underline }
 .page { display: grid; gap: 19px }
 .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 2px }
 h1,h2,h3,p { margin: 0 }
