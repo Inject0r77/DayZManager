@@ -43,7 +43,7 @@ jobs:
             if ($rva -eq 0 -or $size -eq 0) { throw "Resource directory missing: $file" }
             $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($file.FullName)
             if ($version.ProductName -ne 'Chimera DayZ Manager' -or $version.CompanyName -ne 'Chimera Solutions') {
-              throw "Branding metadata missing: $file"
+              throw "Unexpected branding metadata in $file (ProductName='$($version.ProductName)', CompanyName='$($version.CompanyName)')."
             }
           }
       - uses: actions/upload-artifact@v6
