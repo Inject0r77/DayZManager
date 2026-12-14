@@ -1,0 +1,21 @@
+{
+  "RT_GROUP_ICON": {
+    "APP": {
+      "0000": "../web/icon.png"
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0409": {
+        "info": {
+          "0409": {
+            "CompanyName": "Chimera Solutions",
+            "FileDescription": "Chimera DayZ Manager",
+            "InternalName": "Chimera-DayZ-Manager",
+            "ProductName": "Chimera DayZ Manager"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
-# DayZ Inject0r Manager
+# Chimera DayZ Manager
 
-Локальная панель управления выделенным сервером DayZ для Windows. Интерфейс на русском. Менеджер открывает вкладку браузера и управляет установленным сервером на том же ПК.
+Локальная панель Chimera Solutions для управления выделенным сервером DayZ на Windows. Интерфейс на русском. Менеджер открывает вкладку браузера и управляет установленным сервером на том же ПК.
 
 ## Первый запуск
 
@@ -40,11 +40,11 @@ Expansion AI создаёт свои файлы после первого зап
 powershell -NoProfile -File .\scripts\build-windows.ps1
 ```
 
-Результат — `dist/DayZ-Inject0r-Manager-windows-amd64.exe`. Если локальная политика PowerShell блокирует сценарии, можно собрать напрямую:
+Результат — `dist/Chimera-DayZ-Manager-windows-amd64.exe`. Если локальная политика PowerShell блокирует сценарии, можно собрать напрямую:
 
 ```powershell
 $env:CGO_ENABLED = '0'
-go build -trimpath -buildvcs=false -ldflags "-s -w -H windowsgui" -o DayZ-Inject0r-Manager.exe .
+go build -trimpath -buildvcs=false -ldflags "-s -w -H windowsgui" -o Chimera-DayZ-Manager.exe .
 ```
 
 Исходники используют стандартную библиотеку Go. HTML, CSS и JavaScript встроены в бинарник. Сценарий сборки печатает SHA-256 результата. Проект не включает библиотеки или файлы DayZ.
@@ -58,14 +58,14 @@ go build -trimpath -buildvcs=false -ldflags "-s -w -H windowsgui" -o DayZ-Inject
 
 Панель слушает `127.0.0.1:8788`, а при занятом порте открывает свободный порт. Удалённый доступ, учётная запись Steam и ключи API ей не требуются. Кнопка **Закрыть панель** завершает менеджер после остановки сервера.
 
-Настройки менеджера и копии хранятся в `%APPDATA%\DayZ-Inject0r-Manager`. Для тестовой конфигурации есть параметры `-no-browser`, `-port` и `-data-dir`.
+Chimera DayZ Manager использует настройки и копии прежней версии из `%APPDATA%\DayZ-Inject0r-Manager`. Для тестовой конфигурации есть параметры `-no-browser`, `-port` и `-data-dir`.
 
 ## Ветка 2.0 — визуальные редакторы (preview)
 
 - Редакторы существующих cfgweather.xml, cfggameplay.json, cfgspawnabletypes.xml, events.xml, точек событий/игроков, пресетов и globals.xml. Правки на остановленном сервере, контроль версии файла, автоматическая копия перед записью. Визуальная сериализация XML может изменить форматирование.
 - Погодные пресеты для current/actual и условный предпросмотр; схема точек X/Z (не реальная карта).
 - Диагностика синтаксиса выбранных конфигов, дублей/диапазонов types.xml, отсутствующих PBO и сравнение SHA-256 с локальным Workshop. Это не проверка модов, фактически загруженных клиентом, и не полная проверка игровых схем.
-- Собственная иконка Inject0r: SVG для браузера, ICO и COFF-ресурсы для Windows amd64/arm64. Обычная сборка Go автоматически включает соответствующий ресурс.
+- Иконка в `web/icon.png` используется в панели и ресурсах Windows amd64/arm64. Для пересборки ресурсов из `assets/windows.json` запустите `go-winres make --in assets/windows.json --arch amd64,arm64 --out resource`.
 
 В этой preview ещё нет полного визуального конструктора транспорта/оружия, RCon, SteamCMD и карты рельефа.
 

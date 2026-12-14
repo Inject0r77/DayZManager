@@ -11,7 +11,7 @@ import (
 )
 
 const managedGearFile = "inject0r_spawn.json"
-const emptyGear = `{"name":"Inject0r","spawnWeight":1,"characterTypes":[],"attachmentSlotItemSets":[],"discreteUnsortedItemSets":[]}`
+const emptyGear = `{"name":"Стартовый комплект","spawnWeight":1,"characterTypes":[],"attachmentSlotItemSets":[],"discreteUnsortedItemSets":[]}`
 
 type gearView struct {
 	Text             string   `json:"text"`

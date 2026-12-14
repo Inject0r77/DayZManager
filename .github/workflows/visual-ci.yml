@@ -41,6 +41,10 @@ jobs:
             $rva = [BitConverter]::ToUInt32($bytes, $opt + 128)
             $size = [BitConverter]::ToUInt32($bytes, $opt + 132)
             if ($rva -eq 0 -or $size -eq 0) { throw "Resource directory missing: $file" }
+            $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($file.FullName)
+            if ($version.ProductName -ne 'Chimera DayZ Manager' -or $version.CompanyName -ne 'Chimera Solutions') {
+              throw "Branding metadata missing: $file"
+            }
           }
       - uses: actions/upload-artifact@v6
         with:

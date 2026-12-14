@@ -41,7 +41,7 @@ async function loadGear(marker){
   finally{loadPreset.disabled=false;}
  });
  preset.append(copy,loadPreset);card.append(preset,top);
- const name=field(top,"name","Название набора","text",data.name||"Inject0r",{required:true});
+ const name=field(top,"name","Название набора","text",data.name||"Стартовый комплект",{required:true});
  const enabled=field(top,"enabled","Выдавать стартовый комплект","checkbox",v.registered);
  const advanced=el("details","visual-group");
  advanced.append(el("summary","","Одежда, слоты и настройки выбора"));
